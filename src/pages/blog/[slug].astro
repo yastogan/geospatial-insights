@@ -13,6 +13,7 @@ const LegacyContent = legacyRendered?.Content;
 const title = saved?.title ?? legacy?.data.title ?? 'Article not found';
 const titleAr = saved?.title_ar || legacy?.data.title_ar || title;
 const description = saved?.description ?? legacy?.data.description ?? '';
+const descriptionAr = saved?.description_ar || legacy?.data.description_ar || description;
 const cover = saved?.cover ?? legacy?.data.cover;
 const category = saved?.category ?? legacy?.data.category ?? 'GIS ARTICLE';
 const date = saved?.published_at || (legacy?.data.date ? legacy.data.date.toLocaleDateString() : '');
@@ -22,13 +23,13 @@ const date = saved?.published_at || (legacy?.data.date ? legacy.data.date.toLoca
     {saved || legacy ? <article class="article">
       <a class="text-link" href="/blog/">← Back to blog</a>
       <div class="page-hero">
-        <div class="kicker">{category}{date ? ` · ${date}` : ''}</div>
+        <div class="kicker" data-en={category} data-ar={saved?.category_ar || legacy?.data.category_ar || category}>{category}{date ? ` · ${date}` : ''}</div>
         <h1 data-en={title} data-ar={titleAr}>{title}</h1>
-        {description && <p class="muted">{description}</p>}
+        {description && <p class="muted" data-en={description} data-ar={descriptionAr}>{description}</p>}
       </div>
       {cover && <img src={cover} alt={title} style="width:100%;border-radius:18px" />}
       {saved
-        ? <div class="prose" set:html={renderMarkdown(saved.body)} />
+        ? <><div class="prose lang-en" lang="en" dir="ltr" set:html={renderMarkdown(saved.body)} /><div class="prose lang-ar" lang="ar" dir="rtl" set:html={renderMarkdown(saved.body_ar || saved.body)} /></>
         : LegacyContent && <div class="prose"><LegacyContent /></div>}
     </article> : <section class="page-hero"><h1>Article not found</h1><a href="/blog/" class="text-link">Back to articles</a></section>}
   </main>

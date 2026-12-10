@@ -7,15 +7,19 @@ export interface ContentItem {
   summary: string;
   summary_ar: string;
   description: string;
+  description_ar: string;
   category: string;
+  category_ar: string;
   published_at: string;
   year: number | null;
   tools: string;
+  tools_ar: string;
   cover: string;
   github_url: string;
   featured: number;
   draft: number;
   body: string;
+  body_ar: string;
   updated_at: string;
 }
 

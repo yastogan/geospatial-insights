@@ -102,6 +102,7 @@ const {
       function applyLang() {
         root.lang = lang;
         root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        root.dataset.lang = lang;
 
         if (langButton) {
           langButton.textContent = lang === 'ar' ? 'EN' : 'عربي';
@@ -117,6 +118,8 @@ const {
               ? element.getAttribute('data-ar')
               : element.getAttribute('data-en');
         });
+        document.querySelectorAll('.lang-en').forEach((element) => { (element as HTMLElement).hidden = lang !== 'en'; });
+        document.querySelectorAll('.lang-ar').forEach((element) => { (element as HTMLElement).hidden = lang !== 'ar'; });
       }
 
       langButton?.addEventListener('click', () => {

@@ -41,17 +41,21 @@ export const prerender = false;
           <label>Title<input name="title" maxlength="200" required /></label>
           <label>Arabic title<input name="title_ar" maxlength="200" /></label>
           <label>URL slug<input name="slug" placeholder="created-from-title" /></label>
-          <label>Category<input name="category" placeholder="Remote sensing" /></label>
+          <label>Category (English)<input name="category" placeholder="Remote sensing" /></label>
+          <label>Category (Arabic)<input name="category_ar" placeholder="الاستشعار عن بعد" /></label>
           <label class="article-only">Short description<textarea name="description" rows="2"></textarea></label>
+          <label class="article-only">Arabic short description<textarea name="description_ar" rows="2"></textarea></label>
           <label class="project-only" hidden>Project summary<textarea name="summary" rows="2"></textarea></label>
           <label class="project-only" hidden>Arabic summary<textarea name="summary_ar" rows="2"></textarea></label>
           <label>Cover image URL<input name="cover" placeholder="Upload an image or paste a URL" /></label>
           <label class="upload-field">Upload cover image<input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp" /><span class="muted">JPG, PNG or WebP · optimized automatically</span></label>
           <label class="article-only">Publication date<input name="published_at" type="date" /></label>
           <label class="project-only" hidden>Project year<input name="year" type="number" min="1900" max="2200" /></label>
-          <label class="project-only" hidden>Tools<input name="tools" placeholder="QGIS · Python · GeoAI" /></label>
+          <label class="project-only" hidden>Tools (English)<input name="tools" placeholder="QGIS · Python · GeoAI" /></label>
+          <label class="project-only" hidden>Tools (Arabic)<input name="tools_ar" placeholder="كيو جي آي إس · بايثون · الذكاء الجغرافي" /></label>
           <label class="project-only" hidden>GitHub project link<input name="github_url" type="url" placeholder="https://github.com/..." /></label>
-          <label class="studio-wide">Article or project details<textarea name="body" rows="14" placeholder="# Heading&#10;&#10;Write your content here. Use **bold**, *italics*, `code`, and - for lists."></textarea></label>
+          <label class="studio-wide">Details (English)<textarea name="body" rows="14" placeholder="# Heading&#10;&#10;Write your content here. Use **bold**, *italics*, `code`, and - for lists."></textarea></label>
+          <label class="studio-wide">التفاصيل بالعربية<textarea name="body_ar" rows="14" dir="rtl" placeholder="# عنوان&#10;&#10;اكتب تفاصيل المقال أو المشروع بالعربية هنا."></textarea></label>
           <label class="toggle-field article-only"><input name="draft" type="checkbox" /> Save as draft</label>
           <label class="toggle-field project-only" hidden><input name="featured" type="checkbox" /> Show on homepage</label>
         </div>
@@ -75,7 +79,7 @@ export const prerender = false;
       if (field.type === 'checkbox') (field as HTMLInputElement).checked = Boolean(next);
       else field.value = next == null ? '' : String(next);
     };
-    const fieldNames = ['id','kind','slug','title','title_ar','summary','summary_ar','description','category','published_at','year','tools','cover','github_url','featured','draft','body'];
+    const fieldNames = ['id','kind','slug','title','title_ar','summary','summary_ar','description','description_ar','category','category_ar','published_at','year','tools','tools_ar','cover','github_url','featured','draft','body','body_ar'];
     const say = (message: string, error = false) => { msg.textContent = message; msg.classList.toggle('is-error', error); };
 
     function renderList() {

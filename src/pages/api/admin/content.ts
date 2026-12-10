@@ -37,19 +37,19 @@ export const POST: APIRoute = async ({ locals, request }) => {
   const flag = (key: string) => input[key] === true || input[key] === 1 ? 1 : 0;
   const values = [
     kind, slug, title, text('title_ar', 200), text('summary'), text('summary_ar'),
-    text('description', 1000), text('category', 100), text('published_at', 32),
-    numberOrNull('year'), text('tools', 500), text('cover', 1000),
-    text('github_url', 1000), flag('featured'), flag('draft'), text('body'),
+    text('description', 1000), text('description_ar', 1000), text('category', 100), text('category_ar', 100), text('published_at', 32),
+    numberOrNull('year'), text('tools', 500), text('tools_ar', 500), text('cover', 1000),
+    text('github_url', 1000), flag('featured'), flag('draft'), text('body'), text('body_ar'),
   ];
 
   try {
     const id = numberOrNull('id');
     if (id) {
-      await db.prepare(`UPDATE content SET kind=?, slug=?, title=?, title_ar=?, summary=?, summary_ar=?, description=?, category=?, published_at=?, year=?, tools=?, cover=?, github_url=?, featured=?, draft=?, body=?, updated_at=CURRENT_TIMESTAMP WHERE id=?`)
+      await db.prepare(`UPDATE content SET kind=?, slug=?, title=?, title_ar=?, summary=?, summary_ar=?, description=?, description_ar=?, category=?, category_ar=?, published_at=?, year=?, tools=?, tools_ar=?, cover=?, github_url=?, featured=?, draft=?, body=?, body_ar=?, updated_at=CURRENT_TIMESTAMP WHERE id=?`)
         .bind(...values, id).run();
       return json({ id, slug });
     }
-    const result = await db.prepare(`INSERT INTO content (kind, slug, title, title_ar, summary, summary_ar, description, category, published_at, year, tools, cover, github_url, featured, draft, body) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    const result = await db.prepare(`INSERT INTO content (kind, slug, title, title_ar, summary, summary_ar, description, description_ar, category, category_ar, published_at, year, tools, tools_ar, cover, github_url, featured, draft, body, body_ar) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(...values).run();
     const meta = result as { meta?: { last_row_id?: number } };
     return json({ id: meta.meta?.last_row_id, slug }, 201);

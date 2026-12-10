@@ -12,7 +12,7 @@ const projectEntries = (await getCollection('projects', ({ data }) => data.featu
 const projects = [
   ...savedProjects.filter((entry) => entry.featured).map((entry) => ({
     id: entry.slug,
-    data: { title: entry.title, title_ar: entry.title_ar, summary: entry.summary, summary_ar: entry.summary_ar, category: entry.category, cover: entry.cover },
+    data: { title: entry.title, title_ar: entry.title_ar, summary: entry.summary, summary_ar: entry.summary_ar, category: entry.category, category_ar: entry.category_ar, cover: entry.cover },
   })),
   ...projectEntries.filter((entry) => !savedProjects.some((saved) => saved.slug === entry.id)),
 ].slice(0, 3);
@@ -23,7 +23,7 @@ const postEntries = (await getCollection('blog', ({ data }) => !data.draft))
 const posts = [
   ...savedPosts.map((entry) => ({
     id: entry.slug,
-    data: { title: entry.title, title_ar: entry.title_ar, description: entry.description, category: entry.category, cover: entry.cover },
+    data: { title: entry.title, title_ar: entry.title_ar, description: entry.description, description_ar: entry.description_ar, category: entry.category, category_ar: entry.category_ar, cover: entry.cover },
   })),
   ...postEntries.filter((entry) => !savedPosts.some((saved) => saved.slug === entry.id)),
 ].slice(0, 3);
@@ -225,7 +225,7 @@ const defaultBlogImage =
             </div>
 
             <div class="card-body">
-              <span class="tag">
+              <span class="tag" data-en={project.data.category ?? 'GIS Project'} data-ar={project.data.category_ar || project.data.category || 'مشروع نظم معلومات جغرافية'}>
                 {project.data.category ?? 'GIS Project'}
               </span>
 
@@ -296,12 +296,12 @@ const defaultBlogImage =
             </div>
 
             <div class="card-body">
-              <span class="tag">
+              <span class="tag" data-en={post.data.category ?? 'Article'} data-ar={post.data.category_ar || post.data.category || 'مقالة'}>
                 {post.data.category ?? 'Article'}
               </span>
 
               <h3 data-en={post.data.title} data-ar={post.data.title_ar || post.data.title}>{post.data.title}</h3>
-              <p>{post.data.description}</p>
+              <p data-en={post.data.description} data-ar={post.data.description_ar || post.data.description}>{post.data.description}</p>
 
               <span
                 class="text-link"
