@@ -1,0 +1,402 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured))
+  .slice(0, 3);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0))
+  .slice(0, 3);
+
+const projectVisuals = {
+  'solar-farm-suitability-biskra':
+    'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85',
+  'flood-risk-biskra':
+    'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85',
+  'tolga-urban-agriculture':
+    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85'
+};
+
+const defaultProjectImage =
+  'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85';
+
+const defaultBlogImage =
+  'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85';
+---
+
+<BaseLayout title="Home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          GEOSPATIAL INTELLIGENCE · RESEARCH · PRACTICE
+        </div>
+
+        <h1
+          data-en="Understanding places. Mapping a better future."
+          data-ar="نفهم المكان، ونرسم مستقبلاً أفضل."
+        >
+          Understanding places. Mapping a better future.
+        </h1>
+
+        <p
+          data-en="A personal portfolio and knowledge hub exploring GIS, Earth observation, spatial analysis and data-driven urban planning."
+          data-ar="مساحة شخصية لعرض المشاريع ومشاركة المعرفة في نظم المعلومات الجغرافية، ورصد الأرض، والتحليل المكاني والتخطيط الحضري المبني على البيانات."
+        >
+          A personal portfolio and knowledge hub exploring GIS, Earth
+          observation, spatial analysis and data-driven urban planning.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="/projects/"
+            data-en="Explore projects ↗"
+            data-ar="اكتشف المشاريع ↗"
+          >
+            Explore projects ↗
+          </a>
+
+          <a
+            class="btn btn-outline"
+            href="/about/"
+            data-en="About me"
+            data-ar="من أنا"
+          >
+            About me
+          </a>
+        </div>
+
+        <div class="hero-specialties">
+          <span>GIS</span>
+          <span>Remote Sensing</span>
+          <span>Urban Planning</span>
+          <span>GeoAI</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1100&q=90"
+            alt="Earth observation from space"
+            fetchpriority="high"
+          />
+
+          <div class="image-overlay">
+            <span>EARTH OBSERVATION</span>
+            <span>31°N · 5°E</span>
+          </div>
+        </div>
+
+        <div class="visual-caption">
+          <div>
+            <span class="visual-label">GEOSPATIAL INSIGHTS</span>
+            <strong>Explore · Analyze · Understand</strong>
+          </div>
+          <div class="visual-symbol">⌖</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="expertise-section">
+    <div class="container expertise-grid">
+
+      <div class="expertise-intro">
+        <div class="kicker">AREAS OF INTEREST</div>
+        <h2
+          data-en="Exploring the geospatial world."
+          data-ar="نستكشف العالم الجغرافي المكاني."
+        >
+          Exploring the geospatial world.
+        </h2>
+      </div>
+
+      <div class="expertise-item">
+        <span class="expertise-icon">⌖</span>
+        <div>
+          <h3>GIS</h3>
+          <p data-en="Spatial analysis & mapping" data-ar="التحليل المكاني ورسم الخرائط">
+            Spatial analysis & mapping
+          </p>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <span class="expertise-icon">◉</span>
+        <div>
+          <h3>Remote Sensing</h3>
+          <p data-en="Satellite imagery & Earth observation" data-ar="صور الأقمار الصناعية ورصد الأرض">
+            Satellite imagery & Earth observation
+          </p>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <span class="expertise-icon">⌘</span>
+        <div>
+          <h3>GeoAI</h3>
+          <p data-en="Geospatial data science" data-ar="علم البيانات الجغرافية المكانية">
+            Geospatial data science
+          </p>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <span class="expertise-icon">▦</span>
+        <div>
+          <h3>Urban Planning</h3>
+          <p data-en="Data-driven spatial decisions" data-ar="القرارات المكانية المبنية على البيانات">
+            Data-driven spatial decisions
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <div class="kicker">SELECTED WORK</div>
+          <h2 data-en="Featured projects" data-ar="مشاريع مختارة">
+            Featured projects
+          </h2>
+          <p
+            class="muted"
+            data-en="Spatial analysis applied to real-world challenges."
+            data-ar="تحليلات مكانية لمعالجة تحديات واقعية."
+          >
+            Spatial analysis applied to real-world challenges.
+          </p>
+        </div>
+
+        <a
+          class="text-link"
+          href="/projects/"
+          data-en="All projects →"
+          data-ar="كل المشاريع ←"
+        >
+          All projects →
+        </a>
+      </div>
+
+      <div class="grid project-grid">
+        {projects.map((project) => (
+          <a class="card project-card" href={`/projects/${project.id}/`}>
+
+            <div class="project-image">
+              <img
+                src={project.data.cover || projectVisuals[project.id] || defaultProjectImage}
+                alt={project.data.title}
+                loading="lazy"
+              />
+              <span class="image-badge">GEOSPATIAL PROJECT</span>
+            </div>
+
+            <div class="card-body">
+              <span class="tag">
+                {project.data.category ?? 'GIS Project'}
+              </span>
+
+              <h3>{project.data.title}</h3>
+              <p>{project.data.summary}</p>
+
+              <span
+                class="text-link"
+                data-en="Explore project ↗"
+                data-ar="استكشف المشروع ↗"
+              >
+                Explore project ↗
+              </span>
+            </div>
+
+          </a>
+        ))}
+
+        {projects.length === 0 && (
+          <div class="empty">
+            Add featured projects in the CMS to display them here.
+          </div>
+        )}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section blog-section">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <div class="kicker">FIELD NOTES & KNOWLEDGE</div>
+          <h2 data-en="Latest from the blog" data-ar="أحدث المقالات">
+            Latest from the blog
+          </h2>
+          <p
+            class="muted"
+            data-en="Insights, tutorials, tools and learning resources."
+            data-ar="معارف ودروس وأدوات ومصادر تعليمية."
+          >
+            Insights, tutorials, tools and learning resources.
+          </p>
+        </div>
+
+        <a
+          class="text-link"
+          href="/blog/"
+          data-en="Visit blog →"
+          data-ar="زيارة المدونة ←"
+        >
+          Visit blog →
+        </a>
+      </div>
+
+      <div class="grid">
+        {posts.map((post) => (
+          <a class="card blog-card" href={`/blog/${post.id}/`}>
+
+            <div class="blog-image">
+              <img
+                src={post.data.cover || defaultBlogImage}
+                alt={post.data.title}
+                loading="lazy"
+              />
+            </div>
+
+            <div class="card-body">
+              <span class="tag">
+                {post.data.category ?? 'Article'}
+              </span>
+
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+
+              <span
+                class="text-link"
+                data-en="Read article ↗"
+                data-ar="اقرأ المقال ↗"
+              >
+                Read article ↗
+              </span>
+            </div>
+
+          </a>
+        ))}
+
+        {posts.length === 0 && (
+          <div class="empty">
+            Your latest articles will appear here.
+          </div>
+        )}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section">
+    <div class="container about-panel">
+
+      <div class="about-visual-new">
+        <div class="about-orbit orbit-one"></div>
+        <div class="about-orbit orbit-two"></div>
+
+        <div class="about-center">
+          <span>GEO</span>
+          <strong>×</strong>
+          <span>DATA</span>
+        </div>
+
+        <div class="about-corner-label">GIS · RS · AI</div>
+      </div>
+
+      <div class="about-content">
+        <div class="kicker">ABOUT THE AUTHOR</div>
+
+        <h2
+          data-en="Spatial thinking. Practical solutions."
+          data-ar="تفكير مكاني، وحلول عملية."
+        >
+          Spatial thinking. Practical solutions.
+        </h2>
+
+        <p
+          class="muted"
+          data-en="I am an Urban Planning graduate interested in GIS, remote sensing, spatial analysis and geospatial technologies. This platform documents my projects, experiments and continuous learning."
+          data-ar="خريج تخصص التهيئة الحضرية، مهتم بنظم المعلومات الجغرافية والاستشعار عن بعد والتحليل المكاني والتقنيات الجغرافية. أوثق في هذه المنصة مشاريعي وتجربتي ومسار تعلمي المستمر."
+        >
+          I am an Urban Planning graduate interested in GIS, remote sensing,
+          spatial analysis and geospatial technologies. This platform
+          documents my projects, experiments and continuous learning.
+        </p>
+
+        <div class="chips">
+          <span class="chip">QGIS</span>
+          <span class="chip">Google Earth Engine</span>
+          <span class="chip">Python</span>
+          <span class="chip">Spatial Analysis</span>
+          <span class="chip">GeoAI</span>
+        </div>
+
+        <p class="about-link">
+          <a
+            class="text-link"
+            href="/about/"
+            data-en="Discover more about me ↗"
+            data-ar="اكتشف المزيد عني ↗"
+          >
+            Discover more about me ↗
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <div class="kicker">LET'S EXPLORE</div>
+          <h2
+            data-en="Curious about the world through spatial data?"
+            data-ar="هل تود اكتشاف العالم من خلال البيانات المكانية؟"
+          >
+            Curious about the world through spatial data?
+          </h2>
+          <p
+            data-en="Explore projects, discover new ideas and follow the learning journey."
+            data-ar="اكتشف المشاريع، وتعرّف على أفكار جديدة، وتابع رحلة التعلم."
+          >
+            Explore projects, discover new ideas and follow the learning journey.
+          </p>
+        </div>
+
+        <a
+          class="btn btn-primary"
+          href="/blog/"
+          data-en="Explore knowledge ↗"
+          data-ar="اكتشف المعرفة ↗"
+        >
+          Explore knowledge ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

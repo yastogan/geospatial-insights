@@ -1,0 +1,128 @@
+
+---
+import '../styles/global.css';
+
+const {
+  title = 'Geospatial Insights',
+  description = 'GIS, Remote Sensing, Urban Planning and GeoAI.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#091b2d" />
+    <title>{title} | Geospatial Insights</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/">
+          GEO<span>SPATIAL</span> INSIGHTS
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="/projects/" data-en="Projects" data-ar="المشاريع">Projects</a>
+          <a href="/blog/" data-en="Blog" data-ar="المدونة">Blog</a>
+          <a href="/learning/" data-en="Learning" data-ar="التعلّم">Learning</a>
+          <a href="/about/" data-en="About" data-ar="من أنا">About</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="lang-btn" id="lang-toggle" aria-label="Switch language">
+            عربي
+          </button>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+            ☾
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          © {new Date().getFullYear()} Geospatial Insights
+        </span>
+
+        <span
+          data-en="GIS · Remote Sensing · Urban Planning · GeoAI"
+          data-ar="نظم المعلومات الجغرافية · الاستشعار عن بعد · التخطيط الحضري · الذكاء الجغرافي"
+        >
+          GIS · Remote Sensing · Urban Planning · GeoAI
+        </span>
+
+        <a href="https://github.com/yastogan" target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.querySelector('#theme-toggle');
+      const langButton = document.querySelector('#lang-toggle');
+
+      // Theme
+      const savedTheme = localStorage.getItem('gi-theme') || 'light';
+      root.dataset.theme = savedTheme;
+
+      function updateThemeButton() {
+        if (themeButton) {
+          themeButton.textContent =
+            root.dataset.theme === 'dark' ? '☀' : '☾';
+        }
+      }
+
+      updateThemeButton();
+
+      themeButton?.addEventListener('click', () => {
+        root.dataset.theme =
+          root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+        localStorage.setItem('gi-theme', root.dataset.theme);
+        updateThemeButton();
+      });
+
+      // Language
+      let lang = localStorage.getItem('gi-lang') || 'en';
+
+      function applyLang() {
+        root.lang = lang;
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+        if (langButton) {
+          langButton.textContent = lang === 'ar' ? 'EN' : 'عربي';
+          langButton.setAttribute(
+            'aria-label',
+            lang === 'ar' ? 'Switch to English' : 'التغيير إلى العربية'
+          );
+        }
+
+        document.querySelectorAll('[data-en][data-ar]').forEach((element) => {
+          element.textContent =
+            lang === 'ar'
+              ? element.getAttribute('data-ar')
+              : element.getAttribute('data-en');
+        });
+      }
+
+      langButton?.addEventListener('click', () => {
+        lang = lang === 'en' ? 'ar' : 'en';
+        localStorage.setItem('gi-lang', lang);
+        applyLang();
+      });
+
+      applyLang();
+    </script>
+  </body>
+</html>

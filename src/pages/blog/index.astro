@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({data}) => !data.draft)).sort((a,b)=>(b.data.date?.valueOf() ?? 0)-(a.data.date?.valueOf() ?? 0));
+---
+<BaseLayout title="GIS Blog"><main class="container"><section class="page-hero"><div class="kicker">KNOWLEDGE HUB</div><h1>GIS & Earth Observation Blog</h1><p class="muted">News, tutorials, workflows, tools and ideas from the geospatial world.</p></section><div class="grid" style="padding-bottom:80px">{posts.map(p=><a class="card" href={`/blog/${p.id}/`}>{p.data.cover && <img src={p.data.cover} alt={p.data.title}/>}<div class="card-body"><span class="tag">{p.data.category ?? 'Article'}</span><h3>{p.data.title}</h3><p>{p.data.description}</p><span class="text-link">Read more ↗</span></div></a>)}</div></main></BaseLayout>

@@ -1,0 +1,75 @@
+content:
+  - name: blog
+    label: Blog articles
+    type: collection
+    path: src/content/blog
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: title_ar
+        label: Arabic title
+        type: string
+      - name: description
+        label: Short description
+        type: text
+      - name: date
+        label: Publication date
+        type: date
+      - name: category
+        label: Category
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
+      - name: draft
+        label: Draft
+        type: boolean
+      - name: body
+        label: Article
+        type: rich-text
+  - name: projects
+    label: GIS projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: title_ar
+        label: Arabic title
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: summary_ar
+        label: Arabic summary
+        type: text
+      - name: category
+        label: Category
+        type: string
+      - name: year
+        label: Year
+        type: number
+      - name: tools
+        label: Tools
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
+      - name: github
+        label: GitHub URL
+        type: string
+      - name: featured
+        label: Featured
+        type: boolean
+      - name: body
+        label: Project details
+        type: rich-text
+media:
+  input: public/uploads
+  output: /uploads

@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const projects = await getCollection('projects');
+---
+<BaseLayout title="Projects"><main class="container"><section class="page-hero"><div class="kicker">PORTFOLIO</div><h1>GIS & Remote Sensing Projects</h1><p class="muted">Applied geospatial workflows, spatial models and research.</p></section><div class="grid" style="padding-bottom:80px">{projects.map(p=><a class="card" href={`/projects/${p.id}/`}>{p.data.cover && <img src={p.data.cover} alt={p.data.title}/>}<div class="card-body"><span class="tag">{p.data.category ?? 'GIS'}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p><span class="text-link">Explore project ↗</span></div></a>)}</div></main></BaseLayout>
