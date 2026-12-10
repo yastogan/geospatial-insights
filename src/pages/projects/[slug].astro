@@ -1,8 +1,40 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
-export async function getStaticPaths() { return (await getCollection('projects')).map(entry => ({ params: { slug: entry.id }, props: { entry } })); }
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+import { findContent, getDatabase, renderMarkdown } from '../../lib/content';
+export const prerender = false;
+
+const slug = Astro.params.slug ?? '';
+const saved = await findContent(getDatabase(Astro.locals), 'project', slug);
+const legacy = saved ? null : await getCollection('projects').then((items) => items.find((item) => item.id === slug) ?? null);
+if (!saved && !legacy) Astro.response.status = 404;
+const legacyRendered = legacy ? await render(legacy) : null;
+const LegacyContent = legacyRendered?.Content;
+const title = saved?.title ?? legacy?.data.title ?? 'Project not found';
+const titleAr = saved?.title_ar || legacy?.data.title_ar || title;
+const summary = saved?.summary ?? legacy?.data.summary ?? '';
+const summaryAr = saved?.summary_ar || legacy?.data.summary_ar || summary;
+const cover = saved?.cover ?? legacy?.data.cover;
+const category = saved?.category ?? legacy?.data.category ?? 'GIS PROJECT';
+const year = saved?.year ?? legacy?.data.year;
+const tools = saved?.tools ?? legacy?.data.tools;
+const github = saved?.github_url ?? legacy?.data.github;
 ---
-<BaseLayout title={entry.data.title}><main class="container"><article class="article"><a class="text-link" href="/projects/">← All projects</a><div class="page-hero"><div class="kicker">{entry.data.category ?? 'GIS PROJECT'} {entry.data.year ? `· ${entry.data.year}` : ''}</div><h1>{entry.data.title}</h1><p class="muted">{entry.data.summary}</p></div>{entry.data.cover && <img src={entry.data.cover} alt={entry.data.title} style="width:100%;border-radius:18px"/>}<div class="prose"><Content /></div>{entry.data.tools && <p class="muted"><strong>Tools:</strong> {entry.data.tools}</p>}{entry.data.github && <p><a class="text-link" href={entry.data.github} target="_blank" rel="noreferrer">View source on GitHub ↗</a></p>}</article></main></BaseLayout>
+<BaseLayout title={title}>
+  <main class="container">
+    {saved || legacy ? <article class="article">
+      <a class="text-link" href="/projects/">← All projects</a>
+      <div class="page-hero">
+        <div class="kicker">{category}{year ? ` · ${year}` : ''}</div>
+        <h1 data-en={title} data-ar={titleAr}>{title}</h1>
+        {summary && <p class="muted" data-en={summary} data-ar={summaryAr}>{summary}</p>}
+      </div>
+      {cover && <img src={cover} alt={title} style="width:100%;border-radius:18px" />}
+      {saved
+        ? <div class="prose" set:html={renderMarkdown(saved.body)} />
+        : LegacyContent && <div class="prose"><LegacyContent /></div>}
+      {tools && <p class="muted"><strong>Tools:</strong> {tools}</p>}
+      {github && <p><a class="text-link" href={github} target="_blank" rel="noreferrer">View source on GitHub ↗</a></p>}
+    </article> : <section class="page-hero"><h1>Project not found</h1><a href="/projects/" class="text-link">Back to projects</a></section>}
+  </main>
+</BaseLayout>

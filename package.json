@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.6",
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.16.0"
+    "astro": "^5.16.0",
+    "wrangler": "^4.173.0"
   }
 }

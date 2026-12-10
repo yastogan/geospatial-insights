@@ -1,6 +1,6 @@
 # Geospatial Insights
 
-Astro portfolio + GIS knowledge hub with a bilingual-ready interface, light/dark themes, project pages, blog and Pages CMS configuration.
+Astro portfolio and GIS knowledge hub with an in-site content studio, Arabic/English interface, projects and articles.
 
 ## Local development
 
@@ -18,26 +18,24 @@ npm run build
 npm run preview
 ```
 
-## CMS
+## In-site content studio
 
-This project is configured for [Pages CMS](https://pagescms.org/).
+Articles, GIS news, projects and optimized cover images created in `/admin/` are stored in Cloudflare D1. This content is independent of GitHub; GitHub is only used for the site's source code and deployment.
 
-1. Push this repository to GitHub.
-2. Sign in to https://app.pagescms.org with GitHub.
-3. Install/authorize the Pages CMS GitHub App for this repository.
-4. Open the repository. The `.pages.yml` file defines the Blog and GIS Projects collections.
-5. Edit or create content. Saves are committed to GitHub and trigger a new deployment.
+### One-time Cloudflare setup
 
-Media is uploaded to `public/uploads` and referenced by `/uploads/...`.
+1. Deploy this Astro project to the existing Cloudflare Worker (`geospatial-insights`) with `npm run deploy`, or connect the Worker to the repository through Workers Builds.
+2. Create a D1 database and apply `migrations/0001_content.sql` to it. With Wrangler, for example: `npx wrangler d1 create geospatial-insights-content`, then `npx wrangler d1 execute geospatial-insights-content --remote --file=migrations/0001_content.sql`.
+3. The Wrangler configuration binds the D1 database as `CONTENT_DB`. The site compresses cover images and stores them in D1 too, so no separate image-storage product is needed.
+4. In the Worker dashboard, add `ADMIN_PASSWORD` as a secret under **Settings → Variables and Secrets**. Choose a unique password with at least 16 characters and keep it private.
+
+The admin session uses a signed, HTTP-only, secure, same-site cookie that expires after 12 hours. Changing the password secret invalidates existing sessions. Mutating API requests are accepted only from the site's own origin, and login attempts are rate-limited to five per minute per Cloudflare location and client IP. Cloudflare supports applying a D1 migration from its dashboard or Wrangler.
+
+Once configured, open `https://YOUR-SITE/admin/` to add, edit, publish or delete articles and projects. Set an article as a draft to keep it hidden from public pages. Project source-code repositories can still be linked in the project form.
 
 ## Deploy
 
-Connect the GitHub repository to Cloudflare Pages:
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Framework preset: Astro (or None)
-
-Set `site` in `astro.config.mjs` to the final `https://YOUR-PROJECT.pages.dev` URL before production.
+Run `npm run deploy` for a direct Cloudflare Worker deploy. GitHub remains optional for content editing; it can be connected to Workers Builds if you want automatic code deployments. Set `site` in `astro.config.mjs` to the public site URL before production.
 
 ## Content notes
 

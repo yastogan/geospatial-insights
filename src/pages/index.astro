@@ -2,13 +2,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { getDatabase, listContent } from '../lib/content';
 
-const projects = (await getCollection('projects', ({ data }) => data.featured))
-  .slice(0, 3);
+const db = getDatabase(Astro.locals);
+const savedProjects = await listContent(db, 'project');
+const savedPosts = await listContent(db, 'article');
+const projectEntries = (await getCollection('projects', ({ data }) => data.featured))
+  .map((entry) => ({ id: entry.id, data: entry.data }));
+const projects = [
+  ...savedProjects.filter((entry) => entry.featured).map((entry) => ({
+    id: entry.slug,
+    data: { title: entry.title, title_ar: entry.title_ar, summary: entry.summary, summary_ar: entry.summary_ar, category: entry.category, cover: entry.cover },
+  })),
+  ...projectEntries.filter((entry) => !savedProjects.some((saved) => saved.slug === entry.id)),
+].slice(0, 3);
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const postEntries = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0))
-  .slice(0, 3);
+  .map((entry) => ({ id: entry.id, data: entry.data }));
+const posts = [
+  ...savedPosts.map((entry) => ({
+    id: entry.slug,
+    data: { title: entry.title, title_ar: entry.title_ar, description: entry.description, category: entry.category, cover: entry.cover },
+  })),
+  ...postEntries.filter((entry) => !savedPosts.some((saved) => saved.slug === entry.id)),
+].slice(0, 3);
 
 const projectVisuals = {
   'solar-farm-suitability-biskra':
@@ -211,8 +229,8 @@ const defaultBlogImage =
                 {project.data.category ?? 'GIS Project'}
               </span>
 
-              <h3>{project.data.title}</h3>
-              <p>{project.data.summary}</p>
+              <h3 data-en={project.data.title} data-ar={project.data.title_ar || project.data.title}>{project.data.title}</h3>
+              <p data-en={project.data.summary} data-ar={project.data.summary_ar || project.data.summary}>{project.data.summary}</p>
 
               <span
                 class="text-link"
@@ -228,7 +246,7 @@ const defaultBlogImage =
 
         {projects.length === 0 && (
           <div class="empty">
-            Add featured projects in the CMS to display them here.
+            Add featured projects in your content studio to display them here.
           </div>
         )}
       </div>
@@ -282,7 +300,7 @@ const defaultBlogImage =
                 {post.data.category ?? 'Article'}
               </span>
 
-              <h3>{post.data.title}</h3>
+              <h3 data-en={post.data.title} data-ar={post.data.title_ar || post.data.title}>{post.data.title}</h3>
               <p>{post.data.description}</p>
 
               <span
