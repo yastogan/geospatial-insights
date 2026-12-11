@@ -1,11 +1,9 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  site: 'https://example.pages.dev',
+  site: 'https://geospatial-insights.monsef-abdeddaim-b.workers.dev',
   output: 'server',
   session: { driver: 'memory' },
   adapter: cloudflare(),
-  integrations: [sitemap()],
 });
