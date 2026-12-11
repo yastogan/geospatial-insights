@@ -29,8 +29,10 @@ export const POST: APIRoute = async ({ locals, request }) => {
 
   const kind = input.kind === 'project' ? 'project' : input.kind === 'article' ? 'article' : null;
   const title = typeof input.title === 'string' ? input.title.trim().slice(0, 200) : '';
-  const slug = (typeof input.slug === 'string' ? slugify(input.slug) : slugify(title));
-  if (!kind || !title || !slug) return json({ error: 'Choose a type and enter a title.' }, 400);
+  const enteredSlug = typeof input.slug === 'string' ? slugify(input.slug) : '';
+  const slug = enteredSlug || slugify(title) || `${kind ?? 'content'}-${Date.now()}`;
+  if (!kind) return json({ error: 'Choose articles or projects.' }, 400);
+  if (!title) return json({ error: 'Enter a title before saving.' }, 400);
 
   const text = (key: string, max = 12000) => typeof input[key] === 'string' ? (input[key] as string).trim().slice(0, max) : '';
   const numberOrNull = (key: string) => Number.isFinite(Number(input[key])) && input[key] !== '' && input[key] != null ? Math.round(Number(input[key])) : null;
